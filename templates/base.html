@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sale Product Analyze</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- Header -->
+        <header class="header">
+
+            <div class="logo">
+                📦 Sale Product Analyze
+            </div>
+
+            {% if session.get('username') %}
+
+            <nav class="navbar">
+
+                <a href="{{ url_for('dashboard') }}">
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('products') }}">
+                    Products
+                </a>
+
+                <a href="{{ url_for('add_product') }}">
+                    Add Product
+                </a>
+
+                <a href="{{ url_for('sales') }}">
+                    Sales
+                </a>
+
+                <a href="{{ url_for('reports') }}">
+                    Reports
+                </a>
+
+                <a href="{{ url_for('logout') }}" class="logout-link">
+                    Logout
+                </a>
+
+            </nav>
+
+            {% endif %}
+
+        </header>
+
+        <!-- Flash Messages -->
+        <div class="messages">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    {% for category, message in messages %}
+
+                        <div class="alert {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endwith %}
+
+        </div>
+
+        <!-- Main Content -->
+        <main class="content">
+
+            {% block content %}
+
+            {% endblock %}
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <p>
+                © 2026 Sale Product Analyze |
+                Inventory Management System
+            </p>
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

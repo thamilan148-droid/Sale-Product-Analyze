@@ -1,0 +1,73 @@
+{
+    "products": {
+        "101": {
+            "name": "Laptop",
+            "purchase_price": 40000.0,
+            "selling_price": 50000.0,
+            "quantity": 14
+        },
+        "103": {
+            "name": "mouse",
+            "purchase_price": 300.0,
+            "selling_price": 400.0,
+            "quantity": 12
+        },
+        "202": {
+            "name": "Wireless Mouse",
+            "purchase_price": 350.0,
+            "selling_price": 500.0,
+            "quantity": 15
+        },
+        "301": {
+            "name": "Keyboard",
+            "purchase_price": 500.0,
+            "selling_price": 700.0,
+            "quantity": 5
+        },
+        "302": {
+            "name": "Monitor",
+            "purchase_price": 5000.0,
+            "selling_price": 7000.0,
+            "quantity": 5
+        },
+        "303": {
+            "name": "Headphones",
+            "purchase_price": 1000.0,
+            "selling_price": 1500.0,
+            "quantity": 10
+        },
+        "305": {
+            "name": "Speaker",
+            "purchase_price": 2000.0,
+            "selling_price": 3000.0,
+            "quantity": 5
+        }
+    },
+    "total_profit": 60000.0,
+    "sales_history": [
+        {
+            "product_id": 101,
+            "product_name": "Laptop",
+            "quantity": 2,
+            "selling_price": 50000.0,
+            "profit": 20000.0,
+            "date": "30-11-2026 21:22:10"
+        },
+        {
+            "product_id": 101,
+            "product_name": "Laptop",
+            "quantity": 2,
+            "selling_price": 50000.0,
+            "profit": 20000.0,
+            "date": "02-12-2026 13:38:06"
+        },
+        {
+            "product_id": 101,
+            "product_name": "Laptop",
+            "quantity": 2,
+            "selling_price": 50000.0,
+            "profit": 20000.0,
+            "date": "02-12-2026 14:07:48"
+        }
+    ]
+}

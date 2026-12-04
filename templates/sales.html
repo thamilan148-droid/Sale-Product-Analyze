@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}SmartStock | Sales{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <h1>Sales Management</h1>
+
+    <p>Record product sales and automatically update stock.</p>
+
+</div>
+
+<div class="form-card">
+
+    <h2>Record New Sale</h2>
+
+    <form method="POST">
+
+        <label>Select Product</label>
+
+        <select name="product_id" required>
+
+            <option value="">Select Product</option>
+
+            {% for product in products %}
+
+            <option value="{{ product.product_id }}">
+
+                {{ product.product_id }} -
+                {{ product.name }}
+                (Stock: {{ product.quantity }})
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Quantity Sold</label>
+
+        <input
+            type="number"
+            name="quantity"
+            min="1"
+            step="1"
+            required
+        >
+
+        <button type="submit">
+            Record Sale
+        </button>
+
+    </form>
+
+</div>
+
+<div class="panel">
+
+    <h2>Sales History</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Product ID</th>
+
+                    <th>Product Name</th>
+
+                    <th>Quantity</th>
+
+                    <th>Selling Price</th>
+
+                    <th>Profit</th>
+
+                    <th>Date</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for sale in history %}
+
+                <tr>
+
+                    <td>{{ sale.product_id }}</td>
+
+                    <td>{{ sale.product_name }}</td>
+
+                    <td>{{ sale.quantity }}</td>
+
+                    <td>
+                        ₹{{ "%.2f"|format(sale.selling_price) }}
+                    </td>
+
+                    <td>
+                        ₹{{ "%.2f"|format(sale.profit) }}
+                    </td>
+
+                    <td>
+                        {{ sale.get('date', '-') }}
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="6">
+                        No sales history available.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

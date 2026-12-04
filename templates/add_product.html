@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}SmartStock | Add Product{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h1>Add New Product</h1>
+
+    <p>Enter the product details below.</p>
+
+    <form method="POST">
+
+        <label>Product ID</label>
+
+        <input
+            type="text"
+            name="product_id"
+            placeholder="Enter Product ID"
+            required
+        >
+
+        <label>Product Name</label>
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Enter Product Name"
+            required
+        >
+
+        <label>Quantity</label>
+
+        <input
+            type="number"
+            name="quantity"
+            min="0"
+            step="1"
+            required
+        >
+
+        <label>Purchase Price</label>
+
+        <input
+            type="number"
+            name="purchase_price"
+            min="0"
+            step="0.01"
+            required
+        >
+
+        <label>Selling Price</label>
+
+        <input
+            type="number"
+            name="selling_price"
+            min="0"
+            step="0.01"
+            required
+        >
+
+        <button type="submit">
+            Save Product
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

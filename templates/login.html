@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}SmartStock | Admin Login{% endblock %}
+
+{% block content %}
+
+<div class="login-card">
+
+    <div class="logo">📦</div>
+
+    <h1>SmartStock</h1>
+
+    <p class="subtitle">
+        Inventory Management System
+    </p>
+
+    <h2>Admin Login</h2>
+
+    <form method="POST" action="{{ url_for('login') }}">
+
+        <label>Username</label>
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter username"
+            required
+        >
+
+        <label>Password</label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter password"
+            required
+        >
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <p class="hint">
+        Demo Login: admin / 12345
+    </p>
+
+</div>
+
+{% endblock %}
